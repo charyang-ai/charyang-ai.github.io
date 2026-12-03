@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Charles Yang 杨庆 · AI Solution Architect</title>
+<meta name="description" content="Charles Yang (杨庆) — AI Solution Architect at AMD. Physical AI, VLA, world models and 3D Gaussian splatting on ROCm. Talks, publications, patents and open-source work.">
+<meta property="og:title" content="Charles Yang 杨庆 · AI Solution Architect">
+<meta property="og:description" content="Physical AI, VLA, world models and 3D Gaussian splatting on AMD ROCm. Talks, publications, patents.">
+<meta property="og:image" content="assets/avatar.jpg">
+<link rel="icon" href="assets/avatar.jpg">
+<style>
+:root{
+  --bg:#0b0f17; --bg2:#111826; --card:#141c2b; --line:#222d42; --text:#e7ecf5; --muted:#93a0b8;
+  --accent:#ff5a36; --accent2:#4cc9f0; --ok:#34d399; --warn:#fbbf24;
+  --radius:16px; --maxw:1040px;
+}
+@media (prefers-color-scheme: light){
+  :root{ --bg:#f6f8fc; --bg2:#eef2f9; --card:#ffffff; --line:#dde4f0; --text:#10182a; --muted:#5a6882; --accent:#e5431f; --accent2:#0a7fb0; }
+}
+:root[data-theme="dark"]{ --bg:#0b0f17; --bg2:#111826; --card:#141c2b; --line:#222d42; --text:#e7ecf5; --muted:#93a0b8; --accent:#ff5a36; --accent2:#4cc9f0; }
+:root[data-theme="light"]{ --bg:#f6f8fc; --bg2:#eef2f9; --card:#ffffff; --line:#dde4f0; --text:#10182a; --muted:#5a6882; --accent:#e5431f; --accent2:#0a7fb0; }
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--accent2);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 22px}
+/* nav */
+nav{position:sticky;top:0;z-index:20;backdrop-filter:blur(12px);background:color-mix(in srgb,var(--bg) 82%,transparent);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;height:58px}
+nav .brand{font-weight:700;letter-spacing:.2px;color:var(--text)}
+nav .links{display:flex;gap:18px;margin-left:auto;font-size:14px;overflow-x:auto;white-space:nowrap}
+nav .links a{color:var(--muted)}
+nav .links a:hover{color:var(--text);text-decoration:none}
+.btn{border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:999px;padding:5px 12px;font-size:13px;cursor:pointer}
+.btn:hover{border-color:var(--accent2)}
+/* hero */
+.hero{padding:72px 0 40px;background:radial-gradient(900px 400px at 85% -10%,color-mix(in srgb,var(--accent) 22%,transparent),transparent),radial-gradient(700px 380px at -5% 10%,color-mix(in srgb,var(--accent2) 18%,transparent),transparent)}
+.hero .wrap{display:grid;grid-template-columns:1fr 220px;gap:40px;align-items:center}
+.eyebrow{color:var(--accent);font-weight:600;font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+h1{font-size:clamp(34px,6vw,56px);line-height:1.1;margin:8px 0 6px;letter-spacing:-.02em}
+h1 small{font-size:.5em;color:var(--muted);font-weight:500;margin-left:8px}
+.role{font-size:19px;color:var(--muted);margin:0 0 18px}
+.lead{max-width:640px;margin:0 0 22px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:3px 12px;font-size:13px;color:var(--muted)}
+.cta{display:flex;gap:10px;flex-wrap:wrap}
+.cta a{border-radius:10px;padding:10px 18px;font-weight:600;font-size:15px}
+.cta .primary{background:var(--accent);color:#fff}
+.cta .ghost{border:1px solid var(--line);color:var(--text);background:var(--card)}
+.cta a:hover{text-decoration:none;filter:brightness(1.08)}
+.avatar{width:220px;height:220px;border-radius:50%;object-fit:cover;object-position:50% 20%;border:3px solid var(--line);box-shadow:0 20px 50px rgba(0,0,0,.35);background:#fff}
+/* sections */
+section{padding:56px 0}
+section.alt{background:var(--bg2)}
+h2{font-size:28px;margin:0 0 6px;letter-spacing:-.01em}
+.sub{color:var(--muted);margin:0 0 28px}
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.stat b{display:block;font-size:34px;line-height:1.1;color:var(--accent)}
+.stat span{color:var(--muted);font-size:14px}
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card h3{margin:0 0 6px;font-size:18px}
+.card p{margin:0;color:var(--muted);font-size:15px}
+.ach .ico{font-size:26px}
+/* filters */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.filters .btn.on{background:var(--accent);border-color:var(--accent);color:#fff}
+/* timeline */
+.tl{position:relative;margin-left:8px;padding-left:28px;border-left:2px solid var(--line)}
+.ev{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;margin-bottom:16px}
+.ev::before{content:"";position:absolute;left:-37px;top:24px;width:14px;height:14px;border-radius:50%;background:var(--accent);border:3px solid var(--bg2)}
+.ev.up::before{background:var(--warn)}
+.ev .date{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.ev h3{margin:2px 0 4px;font-size:18px;line-height:1.35}
+.ev .where{font-size:14px;color:var(--accent2);margin-bottom:8px}
+.ev p{margin:0;font-size:15px;color:var(--muted)}
+.tag{display:inline-block;font-size:12px;font-weight:600;border-radius:6px;padding:1px 8px;margin-right:6px;vertical-align:1px}
+.t-talk{background:color-mix(in srgb,var(--accent) 20%,transparent);color:var(--accent)}
+.t-workshop{background:color-mix(in srgb,var(--ok) 20%,transparent);color:var(--ok)}
+.t-demo{background:color-mix(in srgb,var(--accent2) 20%,transparent);color:var(--accent2)}
+.t-up{background:color-mix(in srgb,var(--warn) 22%,transparent);color:var(--warn)}
+/* lists */
+.list{list-style:none;margin:0;padding:0}
+.list li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:10px}
+.list .v{display:inline-block;font-size:12px;font-weight:700;color:var(--accent2);border:1px solid var(--line);border-radius:6px;padding:0 8px;margin-right:8px}
+.list .m{color:var(--muted);font-size:14px;display:block;margin-top:2px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.job{border-left:2px solid var(--line);padding:0 0 18px 18px;margin-left:6px;position:relative}
+.job::before{content:"";position:absolute;left:-6px;top:6px;width:10px;height:10px;border-radius:50%;background:var(--accent2)}
+.job b{display:block}
+.job span{color:var(--muted);font-size:14px}
+.repo{display:block;color:inherit}
+.repo:hover{text-decoration:none;border-color:var(--accent2)}
+.repo h3{font-size:16px;font-family:ui-monospace,Menlo,Consolas,monospace;color:var(--accent2)}
+footer{padding:40px 0;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+.hide{display:none!important}
+@media (max-width:760px){
+  .hero .wrap{grid-template-columns:1fr}
+  .avatar{width:140px;height:140px;order:-1}
+  .two{grid-template-columns:1fr}
+  nav .links{display:none}
+  .tl{padding-left:20px}.ev::before{left:-29px}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top">Charles Yang</a>
+    <div class="links">
+      <a href="#achievements" data-i="nav_ach"></a>
+      <a href="#talks" data-i="nav_talks"></a>
+      <a href="#research" data-i="nav_res"></a>
+      <a href="#opensource" data-i="nav_os"></a>
+      <a href="#career" data-i="nav_career"></a>
+    </div>
+    <button class="btn" id="lang">EN</button>
+    <button class="btn" id="theme" aria-label="theme">◐</button>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow" data-i="eyebrow"></div>
+      <h1>Charles Yang<small>杨庆</small></h1>
+      <p class="role" data-i="role"></p>
+      <p class="lead" data-i="lead"></p>
+      <div class="chips">
+        <span class="chip">Physical AI</span><span class="chip">VLA</span><span class="chip">World Models</span>
+        <span class="chip">3D Gaussian Splatting</span><span class="chip">ROCm</span><span class="chip">Local LLM Agents</span>
+      </div>
+      <div class="cta">
+        <a class="primary" href="#talks" data-i="cta_talks"></a>
+        <a class="ghost" href="https://github.com/charyang-ai" target="_blank" rel="noopener">GitHub</a>
+        <a class="ghost" href="https://scholar.google.com/scholar?q=%22Qing+Yang%22+PipeNet+face+anti-spoofing" target="_blank" rel="noopener">Google Scholar</a>
+      </div>
+    </div>
+    <img class="avatar" src="assets/avatar.jpg" alt="Charles Yang">
+  </div>
+</header>
+
+<section id="achievements">
+  <div class="wrap">
+    <h2 data-i="ach_h"></h2>
+    <p class="sub" data-i="ach_s"></p>
+    <div class="stats" style="margin-bottom:22px">
+      <div class="stat"><b>11</b><span data-i="st_talks"></span></div>
+      <div class="stat"><b>7</b><span data-i="st_pub"></span></div>
+      <div class="stat"><b>7</b><span data-i="st_pat"></span></div>
+      <div class="stat"><b>14</b><span data-i="st_years"></span></div>
+    </div>
+    <div class="grid" id="achGrid"></div>
+  </div>
+</section>
+
+<section class="alt" id="talks">
+  <div class="wrap">
+    <h2 data-i="talks_h"></h2>
+    <p class="sub" data-i="talks_s"></p>
+    <div class="filters" id="filters"></div>
+    <div class="tl" id="timeline"></div>
+  </div>
+</section>
+
+<section id="research">
+  <div class="wrap">
+    <h2 data-i="res_h"></h2>
+    <p class="sub" data-i="res_s"></p>
+    <div class="two">
+      <div>
+        <h3 data-i="pub_h"></h3>
+        <ul class="list" id="pubs"></ul>
+      </div>
+      <div>
+        <h3 data-i="pat_h"></h3>
+        <ul class="list" id="pats"></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="opensource">
+  <div class="wrap">
+    <h2 data-i="os_h"></h2>
+    <p class="sub" data-i="os_s"></p>
+    <div class="grid" id="repos"></div>
+  </div>
+</section>
+
+<section id="career">
+  <div class="wrap">
+    <h2 data-i="career_h"></h2>
+    <p class="sub" data-i="career_s"></p>
+    <div class="two">
+      <div id="jobs"></div>
+      <div>
+        <h3 data-i="edu_h"></h3>
+        <div id="edus"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span data-i="foot"></span> · <a href="https://github.com/charyang-ai" target="_blank" rel="noopener">github.com/charyang-ai</a>
+  </div>
+</footer>
+
+<script>
+const I18N = {
+  zh: {
+    nav_ach:"成就", nav_talks:"技术演讲", nav_res:"论文与专利", nav_os:"开源", nav_career:"经历",
+    eyebrow:"AMD · AI 事业部",
+    role:"AI 解决方案架构师 · AI Solution Architect, AMD",
+    lead:"专注 Physical AI：在 AMD ROCm / Radeon / Ryzen AI 平台上做 VLA、世界模型、3D 高斯泼溅（3DGS）和端侧智能体。从相机成像到具身智能，十余年把算法落到真实产品和开发者手里。",
+    cta_talks:"查看技术演讲",
+    ach_h:"主要成就", ach_s:"研究、产品和开发者生态方面的代表性成果。",
+    st_talks:"场公开技术演讲 / Workshop / Demo（2026）", st_pub:"篇学术论文（CVPR / IEEE / Springer）", st_pat:"项目美国及国际专利", st_years:"年影像与 AI 工程经验",
+    talks_h:"技术演讲与活动", talks_s:"2026 年在各大技术会议上的演讲、工作坊与展示。",
+    f_all:"全部", f_talk:"演讲", f_workshop:"Workshop", f_demo:"Demo",
+    upcoming:"即将进行", talk:"演讲", workshop:"Workshop", demo:"Demo",
+    res_h:"论文与专利", res_s:"多篇论文以第一作者发表；专利来自索尼移动影像时期。",
+    pub_h:"代表论文", pat_h:"专利",
+    os_h:"开源项目", os_s:"在 AMD GPU（ROCm）上复现并适配前沿机器人与世界模型工作。",
+    career_h:"职业经历", career_s:"", edu_h:"教育背景",
+    foot:"© 2026 Charles Yang 杨庆"
+  },
+  en: {
+    nav_ach:"Achievements", nav_talks:"Talks", nav_res:"Research", nav_os:"Open Source", nav_career:"Career",
+    eyebrow:"AMD · AI Group",
+    role:"AI Solution Architect, AMD",
+    lead:"I work on Physical AI: VLA, world models, 3D Gaussian splatting and on-device agents on AMD ROCm, Radeon and Ryzen AI. From camera imaging to embodied AI, for over a decade I have been taking algorithms into real products and into developers' hands.",
+    cta_talks:"See my talks",
+    ach_h:"Key achievements", ach_s:"Selected results across research, products and the developer ecosystem.",
+    st_talks:"public talks, workshops and demos in 2026", st_pub:"papers (CVPR / IEEE / Springer)", st_pat:"US and international patents", st_years:"years in imaging and AI engineering",
+    talks_h:"Talks & events", talks_s:"Talks, workshops and demos at major technical conferences in 2026.",
+    f_all:"All", f_talk:"Talks", f_workshop:"Workshops", f_demo:"Demos",
+    upcoming:"Upcoming", talk:"Talk", workshop:"Workshop", demo:"Demo",
+    res_h:"Publications & patents", res_s:"Most papers as first author; patents date from my years at Sony Mobile imaging.",
+    pub_h:"Selected papers", pat_h:"Patents",
+    os_h:"Open source", os_s:"Porting and reproducing recent robotics and world-model work on AMD GPUs (ROCm).",
+    career_h:"Career", career_s:"", edu_h:"Education",
+    foot:"© 2026 Charles Yang"
+  }
+};
+
+const ACH = [
+  { ico:"🏆",
+    zh:["Robbyant 具身智能挑战赛 · AMD 算力支持","参与支撑「有史以来最大规模的线上具身智能大赛」：934 支队伍、1,855 名选手，其中 1,479 人使用 AMD 算力；通过分时复用调度共享 GPU 池。"],
+    en:["Robbyant Embodied AI Challenge · AMD compute","Helped power what was billed as the largest online embodied-AI competition: 934 teams, 1,855 participants, 1,479 of them on AMD compute via time-multiplexed scheduling of a shared GPU pool."] },
+  { ico:"🤖",
+    zh:["Real2Sim2Real 与 Gaussian2Sim 管线","提出「真实重建 → 解耦 → 任务轨迹 → 渲染回写」四阶段管线，整条链路在 ROCm / Radeon 上运行，无 CUDA 依赖，并完成 Franka 真机可行性演示。"],
+    en:["Real2Sim2Real & Gaussian2Sim pipeline","Four-stage pipeline (reconstruct → decouple → task trajectories → render back) running end-to-end on ROCm / Radeon with no CUDA dependency, with a feasibility demo on a real Franka arm."] },
+  { ico:"🧠",
+    zh:["VLA 与强化学习在 AMD GPU 上落地","在 Radeon PRO W7900 上完成 LingBot-VLA 2.0（6B）的 LoRA / 全参 SFT，并用 RLinf GRPO 做强化学习后训练，形成可复现的 RoboTwin 2.0 评测闭环。"],
+    en:["VLA and RL on AMD GPUs","LoRA and full-parameter SFT of the 6B LingBot-VLA 2.0 on Radeon PRO W7900, plus RLinf GRPO post-training, with a reproducible RoboTwin 2.0 closed-loop evaluation."] },
+  { ico:"🌍",
+    zh:["端侧世界模型","在 Ryzen AI Max 平台上本地运行 LingBot-World，一句话生成可漫游 3D 世界；NeurIPS 2026 RoboWM Workshop 录用展示「Endless Worlds for Robot Learning」。"],
+    en:["On-device world models","LingBot-World running locally on Ryzen AI Max: one prompt builds a walkable 3D world. “Endless Worlds for Robot Learning” accepted to the NeurIPS 2026 RoboWM workshop demo session."] },
+  { ico:"🦞",
+    zh:["本地 LLM 智能体（OpenClaw）系列","在 Ryzen 上做本地 LLM 服务与个人 AI Agent 实战，覆盖上海、旧金山、北京等多地现场，CSDN 视频号直播观看 1.2 万+。"],
+    en:["Local LLM agents (OpenClaw) series","Hands-on workshops for personal AI agents served by local LLMs on Ryzen, in Shanghai, San Francisco and Beijing; the CSDN live stream drew 12k+ views."] },
+  { ico:"🎓",
+    zh:["AMD AI DevDay 香港站技术负责人","担任香港站 Tech Sessions 与 Workshops 的技术项目负责人，并担任 LingBot-VLA SFT 与 RoboTwin 评测工作坊的主讲。"],
+    en:["Technical program owner, AMD AI DevDay Hong Kong","Owned the Tech Sessions and Workshops program, and led the LingBot-VLA SFT and RoboTwin evaluation workshop."] }
+];
+
+const TALKS = [
+  { date:"2026-12-13", type:"workshop", up:true,
+    zh:["LingBot-VLA 在 AMD GPU 上的 SFT 训练与 RoboTwin 评测","AMD AI DevDay World Tour · 北京","与 Roy Wang 共同主讲的实战工作坊（具体日期待官方确认）。"],
+    en:["Training LingBot-VLA with SFT on AMD GPUs and Evaluating with RoboTwin","AMD AI DevDay World Tour · Beijing","Hands-on workshop co-led with Roy Wang (date pending official confirmation)."] },
+  { date:"2026-12-11", type:"demo", up:true,
+    zh:["Endless Worlds for Robot Learning","NeurIPS 2026 · RoboWM Workshop · 悉尼 ICC","Demo & Networking Session：用世界模型生成与任务锚定的机器人操作环境，Ryzen AI Max 本地运行。"],
+    en:["Endless Worlds for Robot Learning","NeurIPS 2026 · RoboWM Workshop · Sydney ICC","Demo & Networking Session: task-anchored environment generation with world models for manipulation, running locally on Ryzen AI Max."] },
+  { date:"2026-11-29", type:"workshop",
+    zh:["LingBot-VLA 在 AMD GPU 上的 SFT 训练与 RoboTwin 评测","AMD AI DevDay World Tour · 香港科学园","主讲工作坊（与 Roy Wang），同时担任本站技术议程负责人。"],
+    en:["Training LingBot-VLA with SFT on AMD GPUs and Evaluating with RoboTwin","AMD AI DevDay World Tour · Hong Kong Science Park","Lead instructor (with Roy Wang) and technical program owner for the day."] },
+  { date:"2026-10-29", type:"talk",
+    zh:["ROCm 开放生态，释放 AI 创新潜能","腾讯大会 2026 · 深圳","15 分钟演讲：为什么开放生态重要、Day-0 模型适配、AI 驱动的开发者体验。"],
+    en:["The ROCm Open Ecosystem: Unlocking AI Innovation","Tencent Summit 2026 · Shenzhen","15-minute talk: why open wins, Day-0 model support, AI-powered developer experience."] },
+  { date:"2026-10-20", type:"demo",
+    zh:["Robotic RL Training 与端侧世界模型展台","PyTorch Conference 2026 · 圣何塞 · AMD Demo Zone","RLinf × LingBot-VLA × RoboTwin 2.0 实时强化学习训练，与 Ryzen AI Max 本地世界模型。"],
+    en:["Robotic RL training and on-device world-model demos","PyTorch Conference 2026 · San Jose · AMD Demo Zone","Live RLinf × LingBot-VLA × RoboTwin 2.0 reinforcement learning, plus a local world model on Ryzen AI Max."] },
+  { date:"2026-10-17", type:"talk",
+    zh:["AMD ROCm 与 Radeon 驱动的 Real2Sim2Real 视觉-语言-动作操作","GOSIM Shenzhen 2026 · 深圳","30 分钟演讲：Gaussian2Sim 四阶段管线、ROCm 上的 VLA SFT / RLinf 训练与真机闭环。"],
+    en:["AMD ROCm and Radeon-Powered Real2Sim2Real VLA Manipulation","GOSIM Shenzhen 2026 · Shenzhen","30-minute talk: the Gaussian2Sim four-stage pipeline, VLA SFT / RLinf training on ROCm, and a real-arm closed loop."] },
+  { date:"2026-09-22", type:"talk",
+    zh:["ROCm 开放生态：通过开源软件赋能 AI 创新","2026 阿里云栖大会 · 杭州 · AMD 专场","30 分钟论坛演讲：Agentic AI 对软件栈的新要求、上游优先的 PyTorch / vLLM / SGLang / Triton 支持。"],
+    en:["The ROCm Open Ecosystem: Empowering AI Innovation Through Open Software","Alibaba Cloud Apsara Conference 2026 · Hangzhou · AMD Forum","30-minute forum talk: what agentic AI demands from the software stack, upstream-first PyTorch / vLLM / SGLang / Triton."] },
+  { date:"2026-07-20", type:"talk",
+    zh:["AMD ROCm-Powered VLA Manipulation: A Technology Demo on Radeon Cloud Platform","世界人工智能大会（WAIC）2026 · 上海 · 具身智能论坛","基于 Radeon Cloud 的 VLA 操作技术演示与讲解。"],
+    en:["AMD ROCm-Powered VLA Manipulation: A Technology Demo on Radeon Cloud Platform","World Artificial Intelligence Conference (WAIC) 2026 · Shanghai · Embodied AI Forum","A technology demo of VLA manipulation running on Radeon Cloud."] },
+  { date:"2026-06-13", type:"talk",
+    zh:["从养虾到养马：基于 AMD 本地部署 LLM 打造个人 AI Agent","CSDN 线下 Meetup · 北京","38 页实战分享：从 LLM 到 Agent 的差距、本地部署、Skill 封装与调用。"],
+    en:["From Raising Shrimp to Raising Horses: Build a Personal AI Agent on Local LLMs with AMD","CSDN Meetup · Beijing","Hands-on talk on the gap between LLM and agent, local deployment, and packaging and calling skills."] },
+  { date:"2026-05-19", type:"workshop",
+    zh:["基于本地部署 LLM 打造个人 AI Agent（OpenClaw）","AMD AI Developer Day · 上海","分会场实战工作坊，基于 Ryzen 本地 LLM 服务。"],
+    en:["Build a Personal AI Agent (OpenClaw) on Local LLMs","AMD AI Developer Day · Shanghai","Breakout workshop using local LLM serving on Ryzen."] },
+  { date:"2026-04-18", type:"talk",
+    zh:["智能体主机赋能 OpenClaw 本地运行实践","2026 开放计算 ROCm 生态大会暨 ROCm 开发者大会 · 南京","Ryzen AI UMA 与 ROCm、本地推理框架、模型选型与 Skill 封装。"],
+    en:["Agent Hosts Powering Local OpenClaw: A Practical Guide","2026 Open Compute ROCm Ecosystem & ROCm Developer Conference · Nanjing","Ryzen AI UMA and ROCm, local inference frameworks, model selection and skill packaging."] }
+];
+
+const PUBS = [
+  { v:"CVPR-W 2020", t:"PipeNet: Selective Modal Pipeline of Fusion Network for Multi-Modal Face Anti-Spoofing", m:{zh:"CVPR 2020 Workshop · 第一作者",en:"CVPR 2020 Workshop · first author"} },
+  { v:"ICONIP 2020", t:"Channel Pruning via Optimal Thresholding", m:{zh:"Springer",en:"Springer"} },
+  { v:"ICPR 2021", t:"MFPP: Morphological Fragmental Perturbation Pyramid for Black-Box Model Explanations", m:{zh:"IEEE",en:"IEEE"} },
+  { v:"HPCC 2022", t:"FAF3D: Fast 3D Facial Avatar Digitization With XR Cloud Service", m:{zh:"IEEE · 第一作者",en:"IEEE · first author"} },
+  { v:"SWC 2023", t:"Fourier Feature Activated Neural-field Modelling For Avatar Representation", m:{zh:"IEEE · 第一作者",en:"IEEE · first author"} },
+  { v:"Vis. Comput.", t:"Utilizing Periodic Feature-Enhanced Neural-Field Modeling for the Photorealistic Representation of Human Head Avatars", m:{zh:"The Visual Computer · Springer · 第一作者",en:"The Visual Computer · Springer · first author"} },
+  { v:"Multimedia Syst.", t:"MiniGS: Efficient 3D Gaussian Splatting with Full Factors Weighted Pruning for Scene Representation", m:{zh:"Multimedia Systems · Springer · 第一作者",en:"Multimedia Systems · Springer · first author"} }
+];
+const PATS = [
+  ["US 2015/0130966 A1","Image forming method and apparatus, and electronic device"],
+  ["US 2016/0094824 A1","Image processing method, image processing apparatus and electronic device"],
+  ["WO 2016/046664 A1","Image processing method, image processing apparatus and electronic device"],
+  ["US 9,888,161 B2","Generation apparatus and method for evaluation information, electronic device and server"],
+  ["US 2016/0148068 A1","Image processing apparatus and method and electronic device"],
+  ["WO 2016/075554 A1","Data recording method and data recording apparatus"],
+  ["US 2016/0328474 A1","Data recording and data recording apparatus"]
+];
+
+const REPOS = [
+  ["robot-skills",{zh:"RLinf GRPO + RoboTwin 2.0 训练机器人操作技能（Radeon PRO W7900）",en:"RL-trained manipulation skills with RLinf GRPO + RoboTwin 2.0 on Radeon PRO W7900"}],
+  ["gsplat-rocm-rdna4",{zh:"RDNA4 / gfx1201 上的原生 3D 高斯泼溅训练",en:"Native 3D Gaussian Splatting training on RDNA4 / gfx1201 via ROCm"}],
+  ["lingbot-world-strix-halo",{zh:"Strix Halo (gfx1151) 上的 LingBot-World 2.0 本地运行时",en:"ROCm gfx1151 runtime for LingBot-World 2.0 on Strix Halo"}],
+  ["real2sim-eval",{zh:"Real2Sim-Eval (ICRA 2026) 在单张 W7900 上复现",en:"Real2Sim-Eval (ICRA 2026) reproduced on one W7900"}],
+  ["splatsim",{zh:"SplatSim (ICRA 2025) 的 HIP 补丁与复现",en:"HIP patches and reproduction of SplatSim (ICRA 2025)"}],
+  ["TriSSIM",{zh:"基于 Triton 的高度优化融合 SSIM 库",en:"A highly optimized Triton-based fused SSIM library"}],
+  ["RoboGarden",{zh:"机器人技术博客合集",en:"Robotics blog collection"}],
+  ["le-wm",{zh:"LeWorldModel (NeurIPS 2026) 在 ROCm 上的复现",en:"LeWorldModel (NeurIPS 2026) on ROCm"}]
+];
+
+const JOBS = [
+  { p:"2024.11 – now", t:{zh:"AMD China · AI 事业部（AIG）",en:"AMD China · AI Group (AIG)"}, r:{zh:"应用工程师 / 培训讲师 → AI 解决方案架构师",en:"Application Engineer & Training Instructor → AI Solution Architect"}, d:{zh:"面向 AMD 笔记本与 GPU（ROCm）平台构建 AI 应用与客户支持；在 AMD 开发者活动中担任工作坊讲师与现场技术支持。",en:"Building AI applications and supporting customers on AMD laptop and GPU (ROCm) platforms; workshop instructor and on-site technical lead at AMD developer events."} },
+  { p:"2015.10 – 2024.11", t:{zh:"Intel 中国",en:"Intel China"}, r:{zh:"现场应用工程师（FAE）",en:"Field Application Engineer"}, d:{zh:"RealSense 深度相机中国区客户支持、OpenVINO 模型性能测试、人脸活体检测与车载客户支持。",en:"RealSense camera customer support in China, OpenVINO model performance testing, face anti-spoofing and automotive customers."} },
+  { p:"2012.07 – 2015.10", t:{zh:"索尼移动中国",en:"Sony Mobile China"}, r:{zh:"相机成像工程师",en:"Camera Imaging Engineer"}, d:{zh:"手机相机画质提升与模组调校；产出多项成像专利。",en:"Smartphone camera image-quality enhancement and module tuning; author of multiple imaging patents."} }
+];
+const EDUS = [
+  { p:"2010.09 – 2012.07", t:{zh:"北京理工大学",en:"Beijing Institute of Technology"}, r:{zh:"硕士 · 光学工程（虚拟现实与增强现实技术）",en:"M.Eng. · Optical Engineering (VR / AR)"} },
+  { p:"2006.09 – 2010.07", t:{zh:"东华大学 · 理学院",en:"Donghua University · College of Science"}, r:{zh:"学士 · 光电子技术",en:"B.Sc. · Optoelectronic Technology"} }
+];
+
+let lang = localStorage.getItem("lang") || ((navigator.language||"").toLowerCase().startsWith("zh") ? "zh" : "en");
+let filter = "all";
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const scholar = t => "https://scholar.google.com/scholar?q="+encodeURIComponent(t);
+
+function fmt(d){ const [y,m,dd]=d.split("-"); return lang==="zh" ? `${y}.${+m}.${+dd}` : new Date(d+"T00:00:00").toLocaleDateString("en-US",{year:"numeric",month:"short",day:"numeric"}); }
+
+function render(){
+  const t = I18N[lang];
+  document.documentElement.lang = lang==="zh" ? "zh-CN" : "en";
+  document.querySelectorAll("[data-i]").forEach(el => el.textContent = t[el.dataset.i] ?? "");
+  $("#lang").textContent = lang==="zh" ? "EN" : "中文";
+  $("#achGrid").innerHTML = ACH.map(a=>`<div class="card ach"><div class="ico">${a.ico}</div><h3>${esc(a[lang][0])}</h3><p>${esc(a[lang][1])}</p></div>`).join("");
+  const types = [["all","f_all"],["talk","f_talk"],["workshop","f_workshop"],["demo","f_demo"]];
+  $("#filters").innerHTML = types.map(([k,l])=>`<button class="btn ${filter===k?"on":""}" data-f="${k}">${t[l]}</button>`).join("");
+  $("#filters").querySelectorAll("button").forEach(b=>b.onclick=()=>{filter=b.dataset.f;render();});
+  $("#timeline").innerHTML = TALKS.filter(x=>filter==="all"||x.type===filter).map(x=>{
+    const [title,where,desc]=x[lang];
+    return `<div class="ev ${x.up?"up":""}"><div class="date">${fmt(x.date)}</div>
+      <h3><span class="tag t-${x.type}">${t[x.type]}</span>${x.up?`<span class="tag t-up">${t.upcoming}</span>`:""}${esc(title)}</h3>
+      <div class="where">${esc(where)}</div><p>${esc(desc)}</p></div>`;
+  }).join("");
+  $("#pubs").innerHTML = PUBS.map(p=>`<li><span class="v">${esc(p.v)}</span><a href="${scholar(p.t)}" target="_blank" rel="noopener">${esc(p.t)}</a><span class="m">${esc(p.m[lang])}</span></li>`).join("");
+  $("#pats").innerHTML = PATS.map(p=>`<li><span class="v">${esc(p[0])}</span>${esc(p[1])}</li>`).join("");
+  $("#repos").innerHTML = REPOS.map(r=>`<a class="card repo" href="https://github.com/charyang-ai/${r[0]}" target="_blank" rel="noopener"><h3>${esc(r[0])}</h3><p>${esc(r[1][lang])}</p></a>`).join("");
+  $("#jobs").innerHTML = JOBS.map(j=>`<div class="job"><span>${j.p}</span><b>${esc(j.t[lang])}</b><span>${esc(j.r[lang])}</span><p style="margin:6px 0 0;color:var(--muted);font-size:15px">${esc(j.d[lang])}</p></div>`).join("");
+  $("#edus").innerHTML = EDUS.map(j=>`<div class="job"><span>${j.p}</span><b>${esc(j.t[lang])}</b><span>${esc(j.r[lang])}</span></div>`).join("");
+}
+$("#lang").onclick = ()=>{ lang = lang==="zh"?"en":"zh"; localStorage.setItem("lang",lang); render(); };
+$("#theme").onclick = ()=>{
+  const cur = document.documentElement.dataset.theme || (matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");
+  const next = cur==="dark"?"light":"dark"; document.documentElement.dataset.theme = next; localStorage.setItem("theme",next);
+};
+if (localStorage.getItem("theme")) document.documentElement.dataset.theme = localStorage.getItem("theme");
+render();
+</script>
+</body>
+</html>
